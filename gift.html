@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ff007f, #000000);
+      color: white;
+      overflow-x: hidden;
+      font-size: 20px;
+    }
+    h1 { font-size: 36px; margin-top: 20px; }
+    h2 { font-size: 26px; }
+    .gift-box img, .small-gift img {
+      width: 150px;
+      transition: transform 0.5s;
+    }
+    .gift-box { margin: 40px auto; animation: fall 2s forwards; }
+    @keyframes fall {
+      from { transform: translateY(-200px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    button {
+      background: #ff1493;
+      border: none;
+      padding: 12px 26px;
+      font-size: 20px;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #ff69b4; }
+    .hidden { display: none; }
+    .blast { animation: blast 1s forwards; }
+    @keyframes blast {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+    #loveMessage {
+      font-size: 30px;
+      color: #ff69b4;
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 2s forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* Mobile Fonts */
+    @media (max-width: 600px) {
+      body { font-size: 24px; }
+      h1 { font-size: 44px; }
+      h2 { font-size: 32px; }
+      #loveMessage { font-size: 36px; }
+      button { font-size: 22px; padding: 14px 28px; }
+      .gift-box img, .small-gift img { width: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎁 Special Surprise 🎁</h1>
+
+  <!-- Big Gift -->
+  <div class="gift-box" id="gift">
+    <img src="https://i.postimg.cc/5yjN72Yh/gift.jpg" alt="Gift Box">
+  </div>
+  <button id="openBtn">Open</button>
+
+  <!-- Step 1 -->
+  <div id="question1" class="hidden">
+    <h2>❓ Oya Achinthage kawuda? ❓</h2>
+    <input type="text" id="answer1" placeholder="Type your answer...">
+    <br><br>
+    <button id="next1">Next</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="question2" class="hidden">
+    <h2>❓ Mage prasnayak ahannada? ❓</h2>
+    <button id="yesQ2">Ha</button>
+    <button id="noQ2">Epa</button>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="question3" class="hidden">
+    <h2>❓ Oya Achinthata adare da? ❓</h2>
+    <button id="yesQ3">Ow adare</button>
+    <button id="noQ3">Ne</button>
+  </div>
+
+  <!-- Small Gift -->
+  <div class="small-gift hidden" id="smallGift">
+    <img src="https://i.postimg.cc/5yjN72Yh/gift.jpg" alt="Small Gift">
+  </div>
+
+  <!-- Love Message -->
+  <div id="loveMessage">💖 Achintha th oyata adarey 💖</div>
+
+  <!-- Funny Message -->
+  <div id="funnyMessage" class="hidden">
+    <h2>🏠 Pala gedara 😂</h2>
+  </div>
+  <div id="studyMessage" class="hidden">
+    <h2>🍦 Gedara gihin ice cream kala pada arinna gom padaya! 😂</h2>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const gift = document.getElementById("gift");
+    const question1 = document.getElementById("question1");
+    const next1 = document.getElementById("next1");
+    const question2 = document.getElementById("question2");
+    const yesQ2 = document.getElementById("yesQ2");
+    const noQ2 = document.getElementById("noQ2");
+    const question3 = document.getElementById("question3");
+    const yesQ3 = document.getElementById("yesQ3");
+    const noQ3 = document.getElementById("noQ3");
+    const smallGift = document.getElementById("smallGift");
+    const loveMessage = document.getElementById("loveMessage");
+    const funnyMessage = document.getElementById("funnyMessage");
+    const studyMessage = document.getElementById("studyMessage");
+
+    // Step 0: open gift
+    openBtn.addEventListener("click", () => {
+      question1.classList.remove("hidden");
+      openBtn.style.display = "none";
+    });
+
+    // Step 1: answer
+    next1.addEventListener("click", () => {
+      question1.style.display = "none";
+      question2.classList.remove("hidden");
+    });
+
+    // Step 2: Yes/No
+    yesQ2.addEventListener("click", () => {
+      question2.style.display = "none";
+      question3.classList.remove("hidden");
+    });
+    noQ2.addEventListener("click", () => {
+      gift.classList.add("blast");
+      setTimeout(() => {
+        gift.style.display = "none";
+        question2.style.display = "none";
+        funnyMessage.classList.remove("hidden");
+      }, 1000);
+    });
+
+    // Step 3: Love question
+    yesQ3.addEventListener("click", () => {
+      gift.classList.add("blast");
+      setTimeout(() => {
+        gift.style.display = "none";
+        question3.style.display = "none";
+        loveMessage.style.display = "block";
+      }, 1000);
+    });
+
+    noQ3.addEventListener("click", () => {
+      gift.classList.add("blast");
+      setTimeout(() => {
+        gift.style.display = "none";
+        question3.style.display = "none";
+        smallGift.classList.remove("hidden");
+      }, 1000);
+    });
+
+    // Small gift click → show study message
+    smallGift.addEventListener("click", () => {
+      smallGift.style.display = "none";
+      studyMessage.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
